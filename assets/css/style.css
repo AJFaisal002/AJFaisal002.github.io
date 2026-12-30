@@ -5659,7 +5659,439 @@ body.dark-mode .project-two-column-grid .project-visual {
 
 }
 
+/* =========================================================
+   JOURNAL MANUSCRIPTS UNDER PEER REVIEW
+========================================================= */
 
+#journal-under-review .journal-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding-bottom: 14px;
+    margin-bottom: 5px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* JOURNAL SECTION TITLE */
+
+#journal-under-review .journal-heading h2 {
+    flex: 1 1 320px;
+
+    margin: 0;
+
+    font-family: var(--serif);
+    font-size: 1.65rem;
+    font-weight: 500;
+    line-height: 1.3;
+
+    color: var(--text);
+}
+
+
+/* MANUSCRIPT COUNT */
+
+#journal-under-review .journal-heading .publication-count {
+    flex-shrink: 0;
+
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+
+    color: var(--muted);
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   JOURNAL METRICS
+========================================================= */
+
+.journal-metrics {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    margin: 12px 0 14px;
+}
+
+
+.journal-metric {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 8px;
+
+    border: 1px solid var(--border);
+    background: var(--surface);
+
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1.5;
+
+    color: var(--muted);
+}
+
+
+.journal-metric.highlight-metric {
+    border-color: var(--accent);
+
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   RESEARCH DESCRIPTION
+========================================================= */
+
+.journal-description {
+    max-width: 100%;
+
+    margin: 12px 0 15px;
+
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    line-height: 1.75;
+
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   PUBLICATION STATUS
+========================================================= */
+
+.publication-status {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+
+    width: fit-content;
+
+    margin: 12px 0;
+
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+
+.publication-status i {
+    font-size: 0.72rem;
+}
+
+
+/* UNDER EXTERNAL PEER REVIEW */
+
+.publication-status.under-review {
+    color: #a66b16;
+}
+
+
+/* ACCEPTED PUBLICATION */
+
+.publication-status.accepted {
+    color: var(--accent-dark);
+}
+
+
+/* PREPRINT INFORMATION */
+
+.journal-preprint {
+    margin: 10px 0;
+
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    line-height: 1.6;
+
+    color: var(--muted);
+}
+
+
+/* JOURNAL ACTION BUTTONS */
+
+#journal-under-review .pub-actions {
+    margin-top: 14px;
+}
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+body.dark-mode .publication-status.under-review {
+    color: #e4b76a;
+}
+
+
+/* =========================================================
+   JOURNAL SECTION RESPONSIVE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    #journal-under-review .journal-heading h2 {
+        font-size: 1.4rem;
+    }
+
+    #journal-under-review .journal-heading .publication-count {
+        font-size: 0.7rem;
+    }
+
+    .journal-description {
+        font-size: 0.85rem;
+    }
+
+}
+
+
+@media (max-width: 520px) {
+
+    #journal-under-review .journal-heading {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 7px;
+    }
+
+    #journal-under-review .journal-heading h2 {
+        flex: none;
+
+        font-size: 1.2rem;
+        line-height: 1.4;
+    }
+
+    #journal-under-review .journal-heading .publication-count {
+        font-size: 0.65rem;
+    }
+
+    #journal-under-review .publication-record h3 {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    #journal-under-review .pub-venue {
+        font-size: 0.8rem;
+    }
+
+    #journal-under-review .pub-author-order {
+        font-size: 0.65rem;
+    }
+
+    .journal-metrics {
+        gap: 5px;
+    }
+
+    .journal-metric {
+        padding: 3px 6px;
+
+        font-size: 0.62rem;
+    }
+
+    .journal-description {
+        font-size: 0.82rem;
+        line-height: 1.7;
+    }
+
+    .publication-status {
+        font-size: 0.65rem;
+    }
+
+    .journal-preprint {
+        font-size: 0.65rem;
+    }
+
+}
+
+/* =========================================================
+   PUBLICATION PAPER DIALOG
+========================================================= */
+
+
+/* PAPER BUTTON — MATCH EXISTING PUBLICATION BUTTON */
+
+.pub-actions button.pub-btn {
+    background: transparent;
+    cursor: pointer;
+}
+
+
+/* DIALOG CONTAINER */
+
+.publication-dialog {
+    position: fixed;
+    inset: 0;
+
+    width: min(90%, 480px);
+    max-height: 90vh;
+
+    margin: auto;
+    padding: 32px 28px;
+
+    overflow-y: auto;
+
+    border: 1px solid var(--border);
+    border-radius: 4px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    text-align: center;
+
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.15);
+}
+
+
+/* BACKGROUND OVERLAY */
+
+.publication-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(3px);
+}
+
+
+/* ACCEPTANCE ICON */
+
+.publication-dialog-icon {
+    margin-bottom: 14px;
+
+    color: var(--accent);
+
+    font-size: 38px;
+    line-height: 1;
+}
+
+
+/* DIALOG HEADING */
+
+.publication-dialog h3 {
+    margin-bottom: 16px;
+
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.3;
+
+    color: var(--accent-dark);
+}
+
+
+/* PAPER TITLE */
+
+.dialog-paper-title {
+    margin-bottom: 12px;
+
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: var(--text);
+}
+
+
+/* CONFERENCE INFORMATION */
+
+.dialog-venue {
+    margin-bottom: 12px;
+
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.6;
+
+    color: var(--muted);
+}
+
+
+/* ACCEPTANCE DATE */
+
+.dialog-acceptance-date {
+    margin-bottom: 16px;
+
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+
+    color: var(--accent-dark);
+}
+
+
+/* PUBLICATION MESSAGE */
+
+.dialog-message {
+    padding-top: 14px;
+    margin-bottom: 20px;
+
+    border-top: 1px solid var(--border);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: var(--muted);
+}
+
+
+/* CLOSE BUTTON */
+
+.dialog-close-btn {
+    padding: 7px 18px;
+
+    border: 1px solid var(--accent);
+
+    background: transparent;
+    color: var(--accent-dark);
+
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+
+.dialog-close-btn:hover {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 520px) {
+
+    .publication-dialog {
+        padding: 25px 20px;
+    }
+
+    .publication-dialog h3 {
+        font-size: 20px;
+    }
+
+    .dialog-paper-title {
+        font-size: 14px;
+    }
+
+    .dialog-venue,
+    .dialog-message {
+        font-size: 12px;
+    }
+
+}
 /* =========================================================
    MOBILE
    1 CARD PER ROW
